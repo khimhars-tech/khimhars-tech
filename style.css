@@ -1,0 +1,583 @@
+.modal {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    margin: 0 5px;
+}
+
+
+/* ============================================
+   Attendance Screen — Auto Dark/Light Colors
+   ============================================ */
+
+
+
+/* Light mode (default) */
+:root {
+  --bg: #ffffff;
+  --card: #f7f7f9;
+  --text: #222;
+  --text-light: #555;
+  --border: #d2d2d7;
+
+  --primary: #2b9d4b;      /* green */
+  --primary-hover: #20853d;
+
+  --secondary: #ececec;
+  --secondary-hover: #d7d7d7;
+
+  --modal-bg: rgba(0,0,0,0.45);
+}
+
+/* Dark mode */
+.dark-mode {
+  --bg: #1a1a1d;
+  --card: #26262b;
+  --text: #f1f1f1;
+  --text-light: #c8c8c8;
+  --border: #3a3a3d;
+
+  --primary: #3bd671;
+  --primary-hover: #2aba5d;
+
+  --secondary: #353538;
+  --secondary-hover: #414145;
+
+  --modal-bg: rgba(0,0,0,0.65);
+}
+
+/* Apply base colors */
+#attendanceScreen,
+.modal-content,
+.attendance-controls-vertical label input,
+.attendance-controls-vertical label select,
+.attendance-controls-vertical label textarea {
+  background: var(--card);
+  color: var(--text);
+}
+
+/* Inputs */
+.attendance-controls-vertical input,
+.attendance-controls-vertical select,
+.attendance-controls-vertical textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Buttons */
+#saveAttendanceBtn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+#saveAttendanceBtn:hover {
+  background: var(--primary-hover);
+}
+
+.secondary-btn {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.secondary-btn:hover {
+  background: var(--secondary-hover);
+}
+
+/* Back button */
+.back-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.back-btn:hover {
+  background: var(--secondary-hover);
+}
+
+/* Modal background */
+.modal {
+  background: var(--modal-bg);
+}
+
+/* Bulk item cards */
+.bulk-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Scrollbar styling */
+#bulkStudentList::-webkit-scrollbar,
+#historyList::-webkit-scrollbar {
+  width: 8px;
+}
+#bulkStudentList::-webkit-scrollbar-thumb,
+#historyList::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 50px;
+}
+
+
+/* ========== GENERAL ========== */
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #eef2f6;
+    color: #1a1a1a;
+    transition: 0.3s ease-in-out;
+}
+
+.dark {
+    background: #0f0f0f;
+    color: #eaeaea;
+}
+
+/* CONTAINERS */
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px 32px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    animation: fadeSlide 0.4s ease-out;
+    transition: 0.3s;
+}
+
+.dark .container {
+    background: #1a1a1a;
+}
+
+/* HEADINGS */
+h1, h2 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: inherit;
+}
+
+/* INPUT GROUP */
+.input-group {
+    position: relative;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #ccd5e0;
+    margin: 12px 0;
+    font-size: 16px;
+    transition: 0.3s;
+    background: #f8f9fc;
+}
+
+.dark input,
+.dark select {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #fff;
+}
+
+input:focus, select:focus {
+    border-color: #4aa4f7;
+    box-shadow: 0 0 10px rgba(74, 164, 247, 0.3);
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4aa4f7, #3a7dd6);
+    color: white;
+    border: none;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.logout-btn, .back-btn {
+    background: #9ea4aa;
+}
+
+.logout-btn:hover, .back-btn:hover {
+    filter: brightness(1.05);
+}
+
+.attendance-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.attendance-controls input,
+.attendance-controls select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.attendance-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    background: #f7f7f7;
+    border-left: 6px solid #888;
+}
+
+.attendance-item.present {
+    border-left-color: #27ae60;
+    background: rgba(39,174,96,0.12);
+}
+
+.attendance-item.absent {
+    border-left-color: #e74c3c;
+    background: rgba(231,76,60,0.12);
+}
+
+
+.attendance-list {
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* Attendance card */
+.attendance-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    background: var(--card-inner, #f7f7f7);
+    border-left: 6px solid #888;
+}
+
+.attendance-item.present {
+    border-left-color: #27ae60;
+    background: rgba(39,174,96,0.12);
+}
+
+.attendance-item.absent {
+    border-left-color: #e74c3c;
+    background: rgba(231,76,60,0.12);
+}
+
+.danger-btn {
+    background: #e74c3c !important;
+    color: white !important;
+    font-weight: bold;
+}
+
+
+/* LIST BOX */
+.list-box {
+    margin-top: 15px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.dark .list-box {
+    background: #1e1e1e;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+    animation: fadeIn 0.3s forwards;
+}
+
+.forgot-link {
+    margin-top: 10px;
+    text-align: center;
+    color: #3498db;
+    cursor: pointer;
+    font-size: 14px;
+}
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    background: #ff3b30;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #d92a21;
+}
+
+/* DARK MODE BUTTON */
+.mode-toggle {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    background: #4aa4f7;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    transition: 0.4s;
+}
+
+.mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* PASSWORD EYE ICON */
+.password-eye {
+    position: absolute;
+    right: 18px;
+    top: 84%;
+    transform: translateY(-35px);
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+.password-eye:hover {
+    opacity: 1;
+}
+
+/* MESSAGES */
+.success-msg, .error-msg {
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 10px 0;
+    text-align: center;
+    display: none;
+}
+
+.success-msg {
+    background: #27ae60;
+    color: white;
+}
+
+.error-msg {
+    background: #e74c3c;
+    color: white;
+}
+
+
+/* Attendance items (records) */
+.attendance-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    background: var(--card);      /* use card color for both modes */
+    border-left: 6px solid var(--border);  /* default border */
+    color: var(--text);           /* text adapts to mode */
+    transition: 0.3s;
+}
+
+.attendance-item.present {
+    border-left-color: var(--primary);      /* green for present */
+    background: rgba(39, 174, 96, 0.15);   /* optional slight highlight */
+}
+
+.dark .attendance-item.present {
+    background: rgba(59, 214, 113, 0.15);  /* adjust for dark mode */
+}
+
+.attendance-item.absent {
+    border-left-color: #e74c3c;             /* red for absent */
+    background: rgba(231, 76, 60, 0.15);   /* light highlight */
+}
+
+.dark .attendance-item.absent {
+    background: rgba(231, 76, 60, 0.25);   /* stronger highlight in dark mode */
+}
+
+/* Text inside attendance item */
+.attendance-item strong {
+    color: var(--text);
+}
+.attendance-item span {
+    color: var(--text-light);
+}
+
+
+/* ========== QR SCANNER UI ========== */
+
+
+
+#qrVideo {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.qr-status {
+    margin-top: 15px;
+    padding: 10px;
+    background: #dfefff;
+    border-left: 5px solid #4aa4f7;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.dark .qr-status {
+    background: #1d2a38;
+    border-left-color: #4aa4f7;
+    color: #fff;
+}
+
+/* SCAN BOX ANIMATION */
+.scan-area {
+    position: relative;
+    border: 3px dashed #4aa4f7;
+    border-radius: 15px;
+    height: 260px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: #4aa4f7;
+    top: 0;
+    animation: scanMove 2s infinite;
+}
+
+/* Manual attendance layout */
+.attendance-controls-vertical {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width:700px;
+  margin: 0 auto 16px;
+}
+
+.attendance-controls-vertical label { display:flex; flex-direction:column; gap:6px; font-size:14px; }
+.attendance-controls-vertical textarea { min-height:64px; padding:8px; border-radius:8px; border:1px solid #ccc; }
+
+/* actions row */
+.attendance-actions { grid-column: 1 / -1; display:flex; gap:8px; flex-wrap:wrap; }
+
+/* Buttons */
+.secondary-btn { background:#eee; border:1px solid #ccc; padding:8px 10px; border-radius:8px; cursor:pointer; }
+#saveAttendanceBtn { background: #2b9d4b; color:white; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
+
+/* Modal base */
+.modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:9999; }
+.modal-content { background:var(--card-bg,#fff); padding:16px; border-radius:12px; width:90%; max-width:520px; box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+
+/* Bulk student list items */
+.bulk-item { display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; margin-bottom:6px; background:#f7f7f7; }
+.bulk-item label { display:flex; gap:8px; align-items:center; cursor:pointer; }
+
+
+@keyframes scanMove {
+    0% { top: 0; }
+    50% { top: 90%; }
+    100% { top: 0; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quick status buttons style */
+.attendance-actions button.secondary-btn {
+    min-width: 70px;
+    font-size: 14px;
+    padding: 6px 10px;
+    margin-right: 6px;
+}
+
+/* Notes badges inside textarea (optional) */
+.note-badge {
+    display:inline-block;
+    padding:2px 6px;
+    border-radius:6px;
+    font-size:12px;
+    margin:2px 2px 2px 0;
+    color:#fff;
+}
+
+.note-Present { background:#27ae60; }
+.note-Absent { background:#e74c3c; }
+.note-Late { background:#f1c40f; }

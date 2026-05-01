@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QR-Based Attendance Monitoring and Management System</title>
+<link rel="stylesheet" href="style.css">
+
+    <!-- FORGOT PASSWORD MODAL -->
+<div id="forgotModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Reset Password</h3>
+    <p id="forgotQuestion"></p>
+    <input type="text" id="forgotAnswer" placeholder="Enter your answer">
+
+    <div class="modal-actions">
+      <button onclick="confirmForgotPassword()">Reset</button>
+      <button class="secondary-btn" onclick="closeForgotModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+    <!-- CHANGE SECURITY QUESTION MODAL -->
+<div id="changeSecModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Change Security Question</h3>
+
+    <p>Enter Current Security Answer</p>
+    <input type="text" id="oldSecAnswer" placeholder="Current Answer">
+
+    <p>New Question</p>
+    <input type="text" id="newSecQuestion" placeholder="New Question">
+
+    <p>New Answer</p>
+    <input type="text" id="newSecAnswer" placeholder="New Answer">
+
+    <div class="modal-actions">
+      <button onclick="saveNewSecurity()">Save</button>
+      <button class="secondary-btn" onclick="closeChangeSecModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- OFFLINE LIBRARIES - make sure these files are in the same folder -->
+<script src="html5-qrcode.min.js"></script>
+<script src="qrious.min.js"></script>
+</head>
+<body>
+
+<!-- Dark Mode Toggle -->
+<div id="modeToggle" class="mode-toggle">🌗</div>
+
+<!-- LOGIN SCREEN -->
+<div class="container" id="loginScreen">
+    <h1>QR-Based Attendance Monitoring and Management System</h1>
+    <div class="input-group">
+        <input type="text" id="loginUser" placeholder="Username">
+    </div>
+    <div class="input-group">
+        <input type="password" id="loginPass" placeholder="Password">
+        <span class="password-eye" id="togglePass">👁</span>
+    </div>
+    <button onclick="login()">Login</button>
+    <p onclick="forgotPassword()" class="forgot-link">Forgot Password?</p>
+
+    <p id="loginMsg" class="error-msg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container" id="dashboard" style="display:none;">
+    <h2>Dashboard</h2>
+    <button onclick="showAttendance()">📋 Manual Attendance</button>
+    <button onclick="showView()">📑 View Attendance</button>
+    <button onclick="showStudents()">👥 Students</button>
+    <button onclick="showQRScan()">🔍 QR Scan Attendance</button>
+    <button onclick="showChangePassword()">🔐 Change Password</button>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<!-- ATTENDANCE SCREEN -->
+<div class="container" id="attendanceScreen" style="display:none;">
+    <h2>Manual Attendance</h2>
+
+    <div class="attendance-controls-vertical">
+        <label>
+            Date
+            <input type="date" id="attendanceDate">
+        </label>
+        <label>
+            Time (optional)
+            <input type="time" id="attendanceTime">
+        </label>
+        <label>
+            Student
+            <select id="attendanceStudentSelect"></select>
+        </label>
+        <label>
+            Status
+            <select id="attendanceStatus">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+        </label>
+        <label>
+            Notes (optional)
+            <textarea id="attendanceNotes" placeholder="Reason, comment..."></textarea>
+        </label>
+
+        <div class="attendance-actions">
+            <button id="saveAttendanceBtn">Save Attendance</button>
+            <button id="openBulkBtn" class="secondary-btn">Bulk Mark</button>
+            <button id="undoLastBtn" class="secondary-btn">Undo Last</button>
+            <button id="exportCsvBtn" class="secondary-btn">Export CSV</button>
+            <button onclick="backToDashboard()" class="back-btn">Back</button>
+        </div>
+    </div>
+
+    <p id="attMsg" class="success-msg" style="display:none;"></p>
+</div>
+
+<!-- Bulk modal -->
+<div id="bulkModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Bulk Mark Attendance</h3>
+    <div id="bulkStudentList" style="max-height:300px; overflow:auto; margin-bottom:12px;"></div>
+    <label>
+      Date <input type="date" id="bulkDate">
+    </label>
+    <label>
+      Time <input type="time" id="bulkTime">
+    </label>
+    <label>
+      Status
+      <select id="bulkStatus">
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+    </label>
+    <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+      <button id="bulkSaveBtn">Save Selected</button>
+      <button id="bulkCancelBtn" class="secondary-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- VIEW ATTENDANCE SCREEN -->
+<div class="container" id="viewScreen" style="display:none;">
+
+    <h2>Attendance Records</h2>
+
+
+
+<!-- Date filter -->
+<div class="attendance-controls">
+    <input type="text" id="searchAttendance" placeholder="Search student...">
+    <select id="filterStatus">
+        <option value="All">All</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+    <select id="filterDate">
+        <option value="All">All Dates</option>
+        <option value="Today">Today</option>
+        <option value="Yesterday">Yesterday</option>
+    </select>
+</div>
+
+    
+    <!-- List -->
+    <div class="attendance-list" id="attendanceList"></div>
+
+    <button onclick="clearAllAttendance()" class="danger-btn">🗑 Clear All Records</button>
+    <button onclick="backToDashboard()" class="back-btn">Back</button>
+</div>
+
+
+<!-- STUDENTS MENU -->
+<div class="container" id="studentsMenu" style="display:none;">
+    <h2>Students</h2>
+    <input type="text" id="newStudent" placeholder="Enter student name">
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="showRegisteredStudents()">List of Registered Students</button>
+    <button onclick="backToDashboard()" class="back-btn">Back</button>
+    <p id="studentMsg" class="success-msg"></p>
+</div>
+
+<!-- REGISTERED STUDENTS -->
+<div class="container" id="registeredScreen" style="display:none;">
+    <h2>Registered Students</h2>
+    <div class="list-box" id="studentList"></div>
+
+    <h3 style="margin-top:18px; text-align:center;">Saved QR Codes</h3>
+    <div id="qrContainer" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:10px;"></div>
+
+    <button onclick="backToStudents()" class="back-btn">Back</button>
+</div>
+
+<!-- QR SCAN SCREEN -->
+<div class="container" id="qrScanScreen" style="display:none;">
+    <h2>Scan QR Attendance</h2>
+
+    <!-- camera preview -->
+    <div id="qr-reader" style="width:100%; max-width:360px; margin:0 auto;"></div>
+
+    <!-- scanned result -->
+    <p id="qrMsg" style="text-align:center; color:green; font-weight:700; margin-top:12px;"></p>
+
+    <button onclick="stopScanner(); backToDashboard();" class="back-btn">Stop & Go Back</button>
+</div>
+
+<!-- CHANGE PASSWORD -->
+<div class="container" id="changePassScreen" style="display:none;">
+    <h2>Change Credentials</h2>
+
+    <div class="input-group">
+        <input type="text" id="newUsername" placeholder="New Username">
+    </div>
+    
+    <div class="input-group">
+        <input type="password" id="oldPass" placeholder="Current Password">
+    </div>
+    <div class="input-group">
+        <input type="password" id="newPass" placeholder="New Password">
+    </div>
+
+    <button onclick="openChangeSecModal()">Change Security Question</button>
+
+    <button onclick="updateCredentials()">Update</button>
+    <button onclick="backToDashboard()" class="back-btn">Back</button>
+    
+    <p id="passMsg" class="success-msg"></p>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
